@@ -1,0 +1,21 @@
+{
+  "name": "quamp-vault-web",
+  "private": true,
+  "description": "Browser and server library: Falcon-512 vault for pump.fun creator fees",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0",
+    "@noble/post-quantum": "0.6.1",
+    "@pump-fun/pump-sdk": "1.36.0",
+    "@solana/web3.js": "1.98.4",
+    "pump-sdk-v4": "npm:@pump-fun/pump-sdk@4.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5",
+    "vitest": "^4.1.11"
+  }
+}

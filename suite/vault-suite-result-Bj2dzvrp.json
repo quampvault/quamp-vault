@@ -1,0 +1,373 @@
+{
+  "rpc": "http://127.0.0.1:8899",
+  "program": "ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz",
+  "at": "2026-12-07T14:04:22.983Z",
+  "results": [
+    {
+      "id": "QV-02",
+      "step": "round 1: vault back to rentMin, nonce = digest",
+      "ok": true,
+      "detail": "vault 890880, 177350 CU, 1047 B"
+    },
+    {
+      "id": "QV-02",
+      "step": "round 2: vault back to rentMin, nonce = digest",
+      "ok": true,
+      "detail": "vault 890880, 177444 CU, 1047 B"
+    },
+    {
+      "id": "QV-02",
+      "step": "round 3: vault back to rentMin, nonce = digest",
+      "ok": true,
+      "detail": "vault 890880, 167234 CU, 1047 B"
+    },
+    {
+      "id": "QV-02",
+      "step": "round 4: vault back to rentMin, nonce = digest",
+      "ok": true,
+      "detail": "vault 890880, 177268 CU, 1047 B"
+    },
+    {
+      "id": "QV-02",
+      "step": "round 5: vault back to rentMin, nonce = digest",
+      "ok": true,
+      "detail": "vault 890880, 177468 CU, 1047 B"
+    },
+    {
+      "id": "QV-02",
+      "step": "receiver got the sum of all inflows",
+      "ok": true,
+      "detail": "211239567 vs 211239567"
+    },
+    {
+      "id": "QV-03",
+      "step": "X + 1 refused by the rent rule",
+      "ok": true,
+      "detail": "refused: txerr={\"InsufficientFundsForRent\":{\"account_index\":2}}"
+    },
+    {
+      "id": "QV-03",
+      "step": "nonce, vault and receiver unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-03",
+      "step": "exactly X over the same nonce lands",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-04",
+      "step": "refused by the System program (not Vector)",
+      "ok": true,
+      "detail": "refused: Program 11111111111111111111111111111111 failed: custom program error: 0x1"
+    },
+    {
+      "id": "QV-04",
+      "step": "nonce unchanged after the failed withdrawal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-04",
+      "step": "pending signature executes later (UI must use a short valid_until)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-R1",
+      "step": "control: the pending withdrawal (never-expiring) would land",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-R1",
+      "step": "revocation moved the nonce",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-R1",
+      "step": "revoked withdrawal refused",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-R1",
+      "step": "receiver got nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-A1",
+      "step": "attacker's Advance + our passthrough",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: custom program error: 0x1"
+    },
+    {
+      "id": "QV-A1",
+      "step": "multi-Advance listing our vector, signed by the attacker",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-A1",
+      "step": "vault untouched",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-T1",
+      "step": "control: the untampered withdrawal would land",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-T1",
+      "step": "transfer appended after the passthrough",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-T1",
+      "step": "instruction prepended before the advance",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-T1",
+      "step": "valid_until overwritten in the advance",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-T1",
+      "step": "account flag flipped in the passthrough",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-T1",
+      "step": "nothing moved by the tampered bundles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-T1",
+      "step": "signed pre-instruction lands, nonce = digest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-T1",
+      "step": "both passthroughs paid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-T2",
+      "step": "top-level Close",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-T2",
+      "step": "top-level Withdraw",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-T2",
+      "step": "vector account still there",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-12",
+      "step": "1,000 lamports to an empty vault",
+      "ok": true,
+      "detail": "refused: txerr={\"InsufficientFundsForRent\":{\"account_index\":1}}"
+    },
+    {
+      "id": "QV-12",
+      "step": "receiver got exactly 1 lamport",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-13",
+      "step": "control: the pre-close withdrawal (never-expiring) would land",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-13",
+      "step": "vector gone, its lamports went to closeTo, vault kept its SOL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-13",
+      "step": "withdrawal while closed",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: Invalid account owner"
+    },
+    {
+      "id": "QV-13",
+      "step": "same PDA, new nonce",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-13",
+      "step": "pre-close signature replayed",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-13",
+      "step": "vault fully recovered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-15",
+      "step": "withdraw L - 1 (leaves it under rent)",
+      "ok": true,
+      "detail": "refused: txerr={\"InsufficientFundsForRent\":{\"account_index\":1}}"
+    },
+    {
+      "id": "QV-15",
+      "step": "withdraw-all deletes the vector account (a Close without the FreshVector guard)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-15",
+      "step": "vault withdrawal while the vector is gone",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: Invalid account owner"
+    },
+    {
+      "id": "QV-15",
+      "step": "vault recovered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-16",
+      "step": "receiver got it, vector still rent-exempt and usable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-17",
+      "step": "signed receiver got the funds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-17",
+      "step": "receiver = fee payer, relayed by another payer",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-17",
+      "step": "control: it lands with its own fee payer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-19",
+      "step": "control: W2 before W1 lands would land",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-19",
+      "step": "W2 over the old nonce",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-19",
+      "step": "R1 and R2 got exactly one payment each",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-20",
+      "step": "Advance over a nonce account created in this slot",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: custom program error: 0x7"
+    },
+    {
+      "id": "QV-20",
+      "step": "both parallel withdrawals landed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-20",
+      "step": "control: W_c before the vector nonce moves would land",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-20",
+      "step": "W_c (signed before the vector nonce moved)",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: missing required signature for instruction"
+    },
+    {
+      "id": "QV-20",
+      "step": "Advance listing another vector's nonce account",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: custom program error: 0x5"
+    },
+    {
+      "id": "QV-20",
+      "step": "rc got nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-21",
+      "step": "withdrawal before Initialize",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: Invalid account owner"
+    },
+    {
+      "id": "QV-21",
+      "step": "full amount out",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-22",
+      "step": "token transfer signed as the vector account",
+      "ok": true,
+      "detail": "refused: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x4"
+    },
+    {
+      "id": "QV-22",
+      "step": "tokens arrived, vault ATA closed, its rent back in the vault",
+      "ok": true,
+      "detail": "1085 B, 169067 CU"
+    },
+    {
+      "id": "QV-23",
+      "step": "stranger re-initializes",
+      "ok": true,
+      "detail": "refused: Program ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz failed: instruction requires an uninitialized account"
+    },
+    {
+      "id": "QV-23",
+      "step": "nonce and vault unchanged",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

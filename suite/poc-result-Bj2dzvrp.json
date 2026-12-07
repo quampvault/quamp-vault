@@ -1,0 +1,59 @@
+{
+  "rpc": "http://127.0.0.1:8899",
+  "program": "ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz",
+  "vector": "EwAukDdw9YHgq6NsbvKEcqtQihKZx9uZKbkPtm94WtDe",
+  "vault": "4UAD5te2zj7MtbZACvyWxQCZrQU6oNEwH9JD45HYCSp3",
+  "at": "2026-12-07T14:03:39.634Z",
+  "results": [
+    {
+      "step": "register Falcon-512 key",
+      "ok": true,
+      "detail": "tx 1148 B, 51129 CU, 5VVMXgVttL39eoupndsNEbzcpTA9nStZWnTK82paq3ebQmy1DGD6CLytAw914W2k8qY8d6tMEdcNBrVMYFniiivn"
+    },
+    {
+      "step": "fees in: transfer to vault",
+      "ok": true,
+      "detail": "vault now 0.050000 SOL, VMVbBYo198pJKTrF6WcVfoBKE94MGJeANohmLgwQgDMjVYzw4A7FpGuEjVvxChcNDoPg2dQFdEgrWpVy2sATmMj"
+    },
+    {
+      "step": "attack: passthrough without a Falcon signature",
+      "ok": true,
+      "detail": "refused: custom program error: 0x1"
+    },
+    {
+      "step": "attack: plain transfer from the vault",
+      "ok": true,
+      "detail": "refused: Simulation failed. "
+    },
+    {
+      "step": "attack: signed by another Falcon key",
+      "ok": true,
+      "detail": "refused: missing required signature for instruction. \nLogs: \n[\n  "
+    },
+    {
+      "step": "attack: expired signature",
+      "ok": true,
+      "detail": "refused: custom program error: 0x9"
+    },
+    {
+      "step": "attack: receiver swapped after signing",
+      "ok": true,
+      "detail": "refused: missing required signature for instruction. \nLogs: \n[\n  "
+    },
+    {
+      "step": "withdraw with Falcon-512 signature",
+      "ok": true,
+      "detail": "receiver got 0.010000 SOL, vault 0.050000 → 0.040000, tx 1047 B, 177234 CU, EXVeg6z4T3AX6emFMc2J7GZvnPuWuLUG9248Eveuykoqy9xUPvT3L3LmpWQhx9bKrQCoR8BRDmaZUwrXUBcabue"
+    },
+    {
+      "step": "nonce advanced to the signed digest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "attack: replay of the withdrawal",
+      "ok": true,
+      "detail": "refused: missing required signature for instruction. \nLogs: \n[\n  "
+    }
+  ]
+}

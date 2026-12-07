@@ -1,0 +1,86 @@
+{
+  "rpc": "http://127.0.0.1:8899",
+  "pumpClonedFrom": "mainnet-beta",
+  "vector": "ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz",
+  "vault": "4UAD5te2zj7MtbZACvyWxQCZrQU6oNEwH9JD45HYCSp3",
+  "mint": "9rqKMFNhUqUoSVUxShg2LcqD7P4AZTCXd4jbg4abBaKB",
+  "sharingConfig": "2ze6qykBuP1559fmgqahjS1b5ZdHE9abB8XnwVCQenkY",
+  "at": "2026-12-07T14:03:48.497Z",
+  "results": [
+    {
+      "step": "register Falcon-512 key",
+      "ok": true,
+      "detail": "already registered"
+    },
+    {
+      "step": "vault holds its rent reserve",
+      "ok": true,
+      "detail": "0.040000 SOL, reserve 0.000891"
+    },
+    {
+      "step": "create pump.fun coin (create_v2 + buy)",
+      "ok": true,
+      "detail": "mint 9rqKMFNhUqUoSVUxShg2LcqD7P4AZTCXd4jbg4abBaKB, 4KDJCwY2iXfVAF5LGwkWyjSwmEgxFtzgabrwycrq6gV9Wtbmx2hGJmP8uGgLpaCBbyzaBT3wYPo1iuo9bhKTx78U"
+    },
+    {
+      "step": "create_fee_sharing_config",
+      "ok": true,
+      "detail": "config 2ze6qykBuP1559fmgqahjS1b5ZdHE9abB8XnwVCQenkY, v2, shareholders 8zZJkr…=10000, 2K3JT7ZaK6koeuKTaUHZ9sHbDSC7mH1hGcb5Xio4WbUzwHzDk2DRf14GyrZg3zpTKQS5u7x57Vh8sgF9ov44XSoP"
+    },
+    {
+      "step": "update_fee_shares: 100 % to the vault",
+      "ok": true,
+      "detail": "adminRevoked true, 5dYJ95vD7cpunBeX9sD49vkv7BQq4GNMQBrvPgfwrBf7LH7UsJcPm7MNZhHkaxA3jfebJV8w6eWLif3t48cYZN1B"
+    },
+    {
+      "step": "attack: creator redirects the fee share back to itself",
+      "ok": true,
+      "detail": "refused: Error Code: SharingConfigAdminRevoked. Error Number: 6009. Error Message: Sharing config authority has been revoked - sharing config can only be updated once"
+    },
+    {
+      "step": "trades: creator fees accrue to the sharing config",
+      "ok": true,
+      "detail": "3 buys + 1 sell, ~2.249079 SOL volume, creator vault +0.007611 SOL"
+    },
+    {
+      "step": "distribute_creator_fees → vault",
+      "ok": true,
+      "detail": "vault +0.006720 SOL = everything that left the creator vault (0.007611 → 0.000891 SOL kept as its rent), sent by a third party, 4rrmw56M62xrqNf4uf5teCgz4dgV5QCkAMYFMvaqpeztmL5WNFaHq3RMNZg6ZEAU2PXmhVKqQrrwSkamcuJdnZcm"
+    },
+    {
+      "step": "sanity: nobody can sign a plain transfer out of the vault PDA",
+      "ok": true,
+      "detail": "refused: Transaction did not pass signature verification."
+    },
+    {
+      "step": "attack: creator's Ed25519 key, passthrough without a Falcon signature",
+      "ok": true,
+      "detail": "refused: custom program error: 0x1"
+    },
+    {
+      "step": "withdraw the distributed fees with Falcon-512",
+      "ok": true,
+      "detail": "receiver got 0.006720 SOL of 0.006720, tx 1047 B, 167829 CU, 2BRn9ExMxfz4XmtqxrcpBsRdp8Z7LjaJ5AFCotpxRKjkX32udpd1g6AXCKffzUfqeJpKCrcbVqe12zv1oUZKs9UU"
+    },
+    {
+      "step": "nonce advanced to the signed digest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "vault keeps its rent reserve after the withdrawal",
+      "ok": true,
+      "detail": "0.040000 SOL"
+    },
+    {
+      "step": "attack: replay of the withdrawal (vault refilled)",
+      "ok": true,
+      "detail": "refused: missing required signature for instruction"
+    },
+    {
+      "step": "replay moved nothing",
+      "ok": true,
+      "detail": "receiver still 0.006720 SOL"
+    }
+  ]
+}

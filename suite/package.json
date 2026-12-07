@@ -1,0 +1,30 @@
+{
+  "name": "quamp-vault-suite",
+  "private": true,
+  "type": "module",
+  "description": "On-chain checks: pump.fun creator fees in a Falcon-512 vault (Vector), local validator only",
+  "scripts": {
+    "poc": "tsx src/poc.ts",
+    "pump-discover": "tsx src/pump-discover.ts",
+    "pump-fees": "tsx src/pump-fees.ts",
+    "vault-suite": "tsx src/vault-suite.ts",
+    "pump-suite": "tsx src/pump-suite.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@blueshift-gg/solana-winternitz": "0.3.0",
+    "@blueshift-gg/solana-xmss": "0.1.0",
+    "@noble/curves": "1.9.7",
+    "@noble/hashes": "1.8.0",
+    "@noble/post-quantum": "0.6.1",
+    "@pump-fun/pump-sdk": "4.3.1",
+    "@solana/web3.js": "3.2.1",
+    "bn.js": "5.2.5"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.2.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

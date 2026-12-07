@@ -1,0 +1,122 @@
+{
+  "rpc": "http://127.0.0.1:8899",
+  "pumpClonedFrom": "mainnet-beta",
+  "vector": "ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz",
+  "at": "2026-12-07T14:04:43.452Z",
+  "results": [
+    {
+      "id": "QV-01",
+      "step": "precondition: accrued fees are above 0 and under rent",
+      "ok": true,
+      "detail": "148149 lamports"
+    },
+    {
+      "id": "QV-01",
+      "step": "small fees (under rent) to an empty vault: nothing lost",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-01",
+      "step": "observed: it lands as a no-op, the fees stay in the creator vault",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-01",
+      "step": "precondition: accrued fees are above rent",
+      "ok": true,
+      "detail": "0.006074 SOL"
+    },
+    {
+      "id": "QV-01",
+      "step": "fees above rent to an empty vault: nothing lost",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-01",
+      "step": "observed: it lands, creates the vault and moves all accrued fees",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-01",
+      "step": "Falcon withdrawal of the fees above rent",
+      "ok": true,
+      "detail": "receiver got 0.005183 SOL, vault left 0.000891 SOL"
+    },
+    {
+      "id": "QV-08",
+      "step": "v3 buys keep the creator fee on the curve",
+      "ok": true,
+      "detail": "curve.creatorFee 0.002963 SOL"
+    },
+    {
+      "id": "QV-08",
+      "step": "distribute alone (no sweep)",
+      "ok": true,
+      "detail": "refused: Error Code: CreatorFeesNotSwept. Error Number: 6095. Error Message: creator_fee must be swept before the creator changes or the vault is distributed"
+    },
+    {
+      "id": "QV-08",
+      "step": "sweep alone with the wrong creator (the vault)",
+      "ok": true,
+      "detail": "refused: Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated"
+    },
+    {
+      "id": "QV-08",
+      "step": "nothing moved by the refused attempts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "QV-08",
+      "step": "vault got exactly the swept curve fee (+ creator-vault excess), curve.creatorFee is 0",
+      "ok": true,
+      "detail": "+0.002963 SOL = 0.002963 swept + 0.000000 excess, 2 ix"
+    },
+    {
+      "id": "QV-08",
+      "step": "Falcon withdrawal of the v3 fees",
+      "ok": true,
+      "detail": "receiver got 0.002963 SOL, vault left 0.000891 SOL"
+    },
+    {
+      "id": "QV-05/06",
+      "step": "curve complete",
+      "ok": true,
+      "detail": "curve.creatorFee 0.296296 SOL"
+    },
+    {
+      "id": "QV-05/06",
+      "step": "pool coin_creator = the fee sharing config",
+      "ok": true,
+      "detail": "pool tRwdvkTUq1VBmuEe8hLcZpMPG2pzoir9tG9LR7ULXoD"
+    },
+    {
+      "id": "QV-05/06",
+      "step": "curve-era fees: vault got everything that left",
+      "ok": true,
+      "detail": "+0.297778 SOL, 2 ix"
+    },
+    {
+      "id": "QV-05/06",
+      "step": "PumpSwap trades paid creator fees into the pool's coin-creator vault",
+      "ok": true,
+      "detail": "+0.373488 WSOL after ~5.000000 SOL of buys + 1 sell, ATA 3oi3E8jLcyBMMVMa721xSYepypc3hZECJ6HMsVmgrVTj"
+    },
+    {
+      "id": "QV-05/06",
+      "step": "vault got exactly the pool-era fees, the pool's creator vault is empty",
+      "ok": true,
+      "detail": "+0.373488 SOL = 0.373488 pool + 0.000000"
+    },
+    {
+      "id": "QV-05/06",
+      "step": "Falcon withdrawal of curve-era + pool-era fees",
+      "ok": true,
+      "detail": "receiver got 0.671266 SOL, vault left 0.000891 SOL"
+    }
+  ]
+}

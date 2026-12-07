@@ -1,0 +1,9 @@
+node_modules/
+# keys never belong in the repo
+keys/
+*.key
+*.hex
+*-keypair.json
+deployer.json
+program.json
+.env*
