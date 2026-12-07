@@ -176,12 +176,14 @@ export interface BuiltWithdrawal {
   /** The exact message the Falcon key authorised. A wallet that changes it makes the withdrawal invalid. */
   messageBytes: Uint8Array;
   validUntil: bigint;
+  /** Last block height the transaction's blockhash is good for. */
+  lastValidBlockHeight: number;
 }
 
 /** Compute budget of a withdrawal: what two instructions get by default, stated so a wallet adds none of its own. */
 export const WITHDRAW_COMPUTE_UNITS = 400_000;
-/** Priority fee of a withdrawal, in micro-lamports per compute unit (0.000004 SOL at the full budget). */
-export const WITHDRAW_PRIORITY_MICRO_LAMPORTS = 10_000;
+/** Priority fee of a withdrawal, in micro-lamports per compute unit (0.00004 SOL at the full budget). */
+export const WITHDRAW_PRIORITY_MICRO_LAMPORTS = 100_000;
 
 /**
  * A withdrawal: `advance` with the Falcon signature, then the transfer out of
@@ -205,7 +207,7 @@ export async function buildWithdrawal(params: {
   const state = await readVaultOnChain(connection, keypair.publicKey);
   if (!state.initialized || !state.nonce) throw new Error('This vault is not registered on chain');
   if (lamports > state.lamports - state.rentReserve) throw new Error('The vault must keep its rent reserve');
-  const [slot, { blockhash }] = await Promise.all([connection.getSlot('confirmed'), connection.getLatestBlockhash('confirmed')]);
+  const [slot, { blockhash, lastValidBlockHeight }] = await Promise.all([connection.getSlot('confirmed'), connection.getLatestBlockhash('confirmed')]);
   const validUntil = BigInt(slot) + WITHDRAW_TTL_SLOTS;
   const pass = vaultPassthroughInstruction(keypair.publicKey, [vaultTransfer(keypair.publicKey, to, lamports)]);
   const seal = Keypair.generate();
@@ -218,7 +220,40 @@ export async function buildWithdrawal(params: {
     new TransactionMessage({ payerKey: feePayer, recentBlockhash: blockhash, instructions: [...pre, adv, pass] }).compileToV0Message()
   );
   transaction.sign([seal]);
-  return { transaction, messageBytes: transaction.message.serialize(), validUntil };
+  return { transaction, messageBytes: transaction.message.serialize(), validUntil, lastValidBlockHeight };
+}
+
+/** Thrown when a transaction was sent but no block took it before its blockhash ran out. */
+export class NotIncludedError extends Error {
+  constructor() {
+    super('The network did not include the transaction in time. Nothing left the vault. Try again.');
+  }
+}
+
+/**
+ * Send a signed transaction and keep re-sending it until a block includes it.
+ * One send is not enough on a busy network: an RPC node forwards a transaction
+ * a few times and then forgets it. Sending the same bytes again is safe, since
+ * a transaction can land only once.
+ */
+export async function sendUntilConfirmed(
+  connection: Connection,
+  transaction: VersionedTransaction,
+  lastValidBlockHeight: number,
+  pollMs = 2000
+): Promise<string> {
+  const raw = transaction.serialize();
+  // The first send simulates, so a transaction that would fail is refused here.
+  const signature = await connection.sendRawTransaction(raw, { preflightCommitment: 'confirmed', maxRetries: 0 });
+  for (;;) {
+    await new Promise((r) => setTimeout(r, pollMs));
+    const status = (await connection.getSignatureStatuses([signature]).catch(() => null))?.value[0];
+    if (status?.err) throw new Error('The transaction failed on chain');
+    if (status?.confirmationStatus === 'confirmed' || status?.confirmationStatus === 'finalized') return signature;
+    const height = await connection.getBlockHeight('confirmed').catch(() => null);
+    if (height !== null && height > lastValidBlockHeight) throw new NotIncludedError();
+    await connection.sendRawTransaction(raw, { skipPreflight: true, maxRetries: 0 }).catch(() => undefined);
+  }
 }
 
 /** True when a wallet returned the transaction with the same message it was given. */
