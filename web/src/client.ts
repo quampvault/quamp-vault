@@ -4,6 +4,8 @@
  * used to sign, and never sent anywhere.
  */
 import {
+  ComputeBudgetProgram,
+  Keypair,
   PublicKey,
   SystemProgram,
   TransactionMessage,
@@ -176,10 +178,20 @@ export interface BuiltWithdrawal {
   validUntil: bigint;
 }
 
+/** Compute budget of a withdrawal: what two instructions get by default, stated so a wallet adds none of its own. */
+export const WITHDRAW_COMPUTE_UNITS = 400_000;
+/** Priority fee of a withdrawal, in micro-lamports per compute unit (0.000004 SOL at the full budget). */
+export const WITHDRAW_PRIORITY_MICRO_LAMPORTS = 10_000;
+
 /**
  * A withdrawal: `advance` with the Falcon signature, then the transfer out of
- * the vault. The wallet (`feePayer`) only pays the network fee. No other
- * instruction is included, because the signature covers the whole transaction.
+ * the vault. The wallet (`feePayer`) only pays the network fee.
+ *
+ * The Falcon signature covers the whole transaction, so a wallet must sign it
+ * exactly as built. Wallets such as Phantom add their own instructions to a
+ * transaction that has no signature and no compute budget yet. This one has
+ * both: its own compute budget, and the signature of a one-time key made here
+ * and thrown away (it holds nothing and authorises nothing).
  */
 export async function buildWithdrawal(params: {
   connection: Connection;
@@ -196,11 +208,16 @@ export async function buildWithdrawal(params: {
   const [slot, { blockhash }] = await Promise.all([connection.getSlot('confirmed'), connection.getLatestBlockhash('confirmed')]);
   const validUntil = BigInt(slot) + WITHDRAW_TTL_SLOTS;
   const pass = vaultPassthroughInstruction(keypair.publicKey, [vaultTransfer(keypair.publicKey, to, lamports)]);
-  const digest = advanceDigest({ publicKey: keypair.publicKey, nonce: state.nonce, post: [pass], feePayer, validUntil });
+  const seal = Keypair.generate();
+  const limit = ComputeBudgetProgram.setComputeUnitLimit({ units: WITHDRAW_COMPUTE_UNITS });
+  limit.keys.push({ pubkey: seal.publicKey, isSigner: true, isWritable: false });
+  const pre = [limit, ComputeBudgetProgram.setComputeUnitPrice({ microLamports: WITHDRAW_PRIORITY_MICRO_LAMPORTS })];
+  const digest = advanceDigest({ publicKey: keypair.publicKey, nonce: state.nonce, pre, post: [pass], feePayer, validUntil });
   const adv = advanceInstruction(keypair.publicKey, signVaultDigest(keypair.secretKey, digest), validUntil);
   const transaction = new VersionedTransaction(
-    new TransactionMessage({ payerKey: feePayer, recentBlockhash: blockhash, instructions: [adv, pass] }).compileToV0Message()
+    new TransactionMessage({ payerKey: feePayer, recentBlockhash: blockhash, instructions: [...pre, adv, pass] }).compileToV0Message()
   );
+  transaction.sign([seal]);
   return { transaction, messageBytes: transaction.message.serialize(), validUntil };
 }
 

@@ -49,7 +49,7 @@ not an outside auditor). None lets a third party take funds.
 
 | # | Severity | Issue | State |
 |---|---|---|---|
-| 1 | medium | The withdrawal is exactly `Advance` + `Passthrough`. A wallet that adds its own instructions (priority fee, guard) changes the message; the page then refuses to send it. No loss, but that wallet cannot withdraw. Not tested with wallet extensions. | open |
+| 1 | medium | The Falcon signature covers the whole transaction, so a wallet that adds its own instructions (priority fee, guard) breaks a withdrawal. Seen on mainnet with Phantom; the page refused to send and nothing was lost. The withdrawal now carries its own compute budget and the signature of a one-time key, the two things Phantom documents as reasons to leave a transaction alone for priority fees. Tested on a local validator; not yet confirmed with the Phantom extension, and its guard instructions have no documented skip rule. | fixed, wallet test pending |
 | 2 | medium | With holder rewards on, a referrer address from the request is written into the one-time split after only a format check. If pump.fun's distribution cannot pay that address, the coin's fees could be stuck. pump.fun's behaviour for such an address was not verified. A plain launch (vault 100 %) has no referrer. | open |
 | 3 | low | The key file does not record the program id, and its `vault` field is not compared with the derived address. A changed program id makes the same file derive a different, empty vault. | open |
 | 4 | low | Server registry: the 20-vaults-per-wallet cap is not atomic, and a row whose proof failed is never cleaned up. | open |
