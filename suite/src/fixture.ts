@@ -1,8 +1,8 @@
 /**
- * Prints tests/fixtures/quantum-vault.json with the original Vector SDK, for
+ * Prints web/test/fixtures/quantum-vault.json with the original Vector SDK, for
  * the program id in QV_PROGRAM_ID (default: the SDK's). The app's own port
  * (web/src/vector.ts) must produce the same bytes.
- *   npx tsx src/fixture.ts > ../tests/fixtures/quantum-vault.json
+ *   npx tsx src/fixture.ts > ../web/test/fixtures/quantum-vault.json
  */
 import { PublicKey, SystemProgram } from "@solana/web3.js";
 import {

@@ -40,7 +40,7 @@ It verifies Falcon-512 inside the program with `solana-falcon512`.
 |---|---|
 | Register a Falcon-512 key | OK, 51,129 CU, tx 1,148 B |
 | Fees arrive in the vault (transfer) | OK |
-| Withdraw with a Falcon signature | OK, **167,475 CU, tx 1,047 B** (fits even a legacy tx, limit 1,232 B) |
+| Withdraw with a Falcon signature | OK, **177,234 CU, tx 1,047 B** (fits even a legacy tx, limit 1,232 B) |
 | Nonce = signed digest | OK |
 | Attack: Ed25519 key only, no Falcon | refused (`NotAdvanced`, 0x1) |
 | Attack: plain transfer out of the vault | refused (nobody has the key) |
@@ -148,13 +148,18 @@ Linux (or WSL). The scripts are in `setup/`:
 - `localnet-pump.sh`: the same plus the pump.fun clones.
 
 ```bash
+cd suite
+bash setup/toolchain.sh              # once
+bash setup/devnet-keys.sh            # once: throwaway keys in ~/qv/keys
 git clone https://github.com/blueshift-gg/vector ~/qv/vector
 bash setup/build-vector.sh
-bash setup/localnet-pump.sh          # leave it running
+bash setup/localnet-pump.sh          # leave it running, use a second shell
 npm ci
-QV_PROGRAM_ID=$(solana-keygen pubkey ~/qv/keys/program.json) npm run poc
-npm run pump-fees && npm run vault-suite && npm run pump-suite
+export QV_PROGRAM_ID=$(solana-keygen pubkey ~/qv/keys/program.json)
+npm run poc && npm run pump-fees && npm run vault-suite && npm run pump-suite
 ```
+
+The validator loads `fixtures/rent.json` from the Vector checkout.
 
 `QV_PROGRAM_ID` must be the id the program was built with; it defaults to the
 mainnet deployment. `QV_KEYS_DIR` points at the test keys (default

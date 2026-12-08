@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build Vector (pinned commit) with our own devnet program id.
+# Build Vector (pinned commit) with the program id of ~/qv/keys/program.json.
 set -eo pipefail
 . "$(dirname "$0")/env.sh"
 COMMIT=4b31a5dab4fe52555e84c19fc89f53c31f3a1c5a

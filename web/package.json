@@ -4,7 +4,11 @@
   "description": "Browser and server library: Falcon-512 vault for pump.fun creator fees",
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "vault": "tsx scripts/vault.ts"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
     "@noble/hashes": "1.8.0",
@@ -15,6 +19,7 @@
   },
   "devDependencies": {
     "@types/node": "^20",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^4.1.11"
   }

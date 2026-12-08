@@ -7,7 +7,8 @@
  * balances and the nonce, not just "no error".
  *
  * Case ids follow the test plan (suite/README.md, "Extended tests").
- * The pump.fun cases (distribution, graduation, v3 sweep) are in pump-fees.ts.
+ * The pump.fun cases (distribution, graduation, v3 sweep) are in pump-fees.ts
+ * and pump-suite.ts.
  *
  * Env: QV_RPC (default http://127.0.0.1:8899), QV_KEYS_DIR. Refuses mainnet.
  */

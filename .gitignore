@@ -7,3 +7,7 @@ keys/
 deployer.json
 program.json
 .env*
+quamp-vault-*.json
+id.json
+*keypair*.json
+*.so

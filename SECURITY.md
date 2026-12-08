@@ -49,21 +49,27 @@ not an outside auditor). None lets a third party take funds.
 
 | # | Severity | Issue | State |
 |---|---|---|---|
-| 1 | medium | The Falcon signature covers the whole transaction, so a wallet that adds its own instructions (priority fee, guard) breaks a withdrawal. Seen on mainnet with Phantom; the page refused to send and nothing was lost. The withdrawal now carries its own compute budget and the signature of a one-time key, the two things Phantom documents as reasons to leave a transaction alone for priority fees. Tested on a local validator; not yet confirmed with the Phantom extension, and its guard instructions have no documented skip rule. | fixed, wallet test pending |
+| 1 | medium | The Falcon signature covers the whole transaction, so a wallet that adds its own instructions (priority fee, guard) breaks a withdrawal. Seen on mainnet with Phantom; the page refused to send and nothing was lost. The withdrawal now carries its own compute budget and the signature of a one-time key, the two things Phantom documents as reasons to leave a transaction alone for priority fees. Tested on a local validator, then confirmed on mainnet with Phantom and Solflare (7–8 Dec 2026). Phantom's guard instructions have no documented skip rule, so a future wallet update could still break it; the funds stay in the vault and the command-line script in `web/scripts/vault.ts` needs no wallet. | fixed |
 | 2 | medium | With holder rewards on, a referrer address from the request is written into the one-time split after only a format check. If pump.fun's distribution cannot pay that address, the coin's fees could be stuck. pump.fun's behaviour for such an address was not verified. A plain launch (vault 100 %) has no referrer. | open |
 | 3 | low | The key file does not record the program id, and its `vault` field is not compared with the derived address. A changed program id makes the same file derive a different, empty vault. | open |
 | 4 | low | Server registry: the 20-vaults-per-wallet cap is not atomic, and a row whose proof failed is never cleaned up. | open |
 | 5 | low | The vault list does up to 12 simulations and 20 account reads per request; Collect and sync routes are unauthenticated. Costs RPC quota only. | open |
 | 6 | low | If the confirmation of a withdrawal is lost, a retry builds a second withdrawal over the new nonce. It goes to the user's own receiver. | open |
-| 7 | info | As in the original SDK, the digest binds the fee payer only when the payer is also an instruction account (the default: receiver = wallet). Otherwise anyone holding the signed transaction parts can relay them with another payer for up to 150 slots; receiver and amount cannot change. | by design |
+| 7 | info | As in the original SDK, the digest binds the fee payer only when the payer is also an instruction account (the default: receiver = wallet). Otherwise anyone holding the signed transaction parts could relay them with another payer for up to 150 slots; receiver and amount cannot change. Withdrawals built by `client.ts` also carry the one-time seal signature over the whole message, so their fee payer cannot be swapped. | by design |
 | 8 | info | `vaultPassthroughInstruction` does not reject more than 255 sub-instructions (the SDK does). | open |
 
 ## Not reviewed
 
 - The on-chain Rust program and the Falcon verifier in it.
 - pump.fun's programs and SDK internals.
-- Behaviour with real wallet extensions.
+- Wallet extensions other than Phantom and Solflare.
 - Coins quoted in a token other than SOL.
+
+## Dependencies
+
+`npm audit` reports warnings in transitive dependencies of `@solana/web3.js`
+and the pump.fun SDK. They come with those packages and were not assessed
+one by one.
 
 ## Tests
 

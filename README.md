@@ -26,13 +26,18 @@ vault's funds and cannot redirect the coin's fees.
 3. **Launch.** Right after the coin is created, its pump.fun fee sharing
    config is written once: the vault is a shareholder in the creator's place
    (100 % on a plain launch). pump.fun revokes the config's admin on that
-   update, so nobody can change it again, the creator included.
+   update, so nobody can change it again, the creator included. pump.fun's
+   own programs stay upgradeable, so pump.fun itself could still change
+   them (see `SECURITY.md`).
 4. **Collect.** pump.fun's `distribute_creator_fees` is permissionless.
    Anyone can send it; the fees can only land in the vault.
-5. **Withdraw.** One transaction: `Advance` (666-byte Falcon signature over
-   the whole transaction, a `valid_until` slot and the vault's nonce) and
-   `Passthrough` (a System transfer out of the vault). The signature covers
-   the receiver and the amount. The wallet only pays the network fee.
+5. **Withdraw.** One transaction: two Compute Budget instructions (400,000
+   compute units and a fixed priority fee, plus the signature of a one-time
+   "seal" key, so a wallet leaves the transaction as it is), then `Advance`
+   (666-byte Falcon signature over the whole transaction, a `valid_until`
+   slot and the vault's nonce) and `Passthrough` (a System transfer out of
+   the vault). The signature covers the receiver and the amount. The vault
+   always keeps its rent reserve. The wallet only pays the network fee.
 
 ## Mainnet deployment
 
@@ -55,9 +60,36 @@ sha256sum vector.so
 key can replace the program and take every vault. This is the largest risk
 today and it is not post-quantum. See `SECURITY.md`.
 
+Used on mainnet since 7 Dec 2026: vaults registered, fees of two coins
+collected into one vault, full and partial withdrawals signed with Phantom
+and Solflare. All of it can be read on any explorer under the program id.
+
 The build was made with `cargo build-sbf`, not in the reproducible Docker
 image, so `solana-verify` may not reproduce the same bytes. The hash above
 is of our build and equals the on-chain program.
+
+## Withdraw without the website
+
+You need the vault's key file and any Solana keypair file with a little SOL
+for the network fee (about 0.00005 SOL). Nothing else, and no website.
+
+```bash
+cd web && npm ci
+npm run vault -- status   --key quamp-vault-XXXXXXXX.json
+npm run vault -- withdraw --key quamp-vault-XXXXXXXX.json --payer ~/.config/solana/id.json                           --to <your address> --sol all
+```
+
+Without `--yes` the withdrawal is only built and simulated; add `--yes` to
+send it. `--sol` takes an amount such as `0.5` or `all`. `--rpc <url>` picks
+another RPC node (default: the public mainnet one). To move a coin's
+accrued fees into its vault first:
+
+```bash
+npm run vault -- collect --mint <coin address> --payer ~/.config/solana/id.json --yes
+```
+
+The script is `web/scripts/vault.ts`. It reads both files locally and sends
+only the signed transaction to the RPC node.
 
 ## Layout
 
@@ -65,7 +97,8 @@ is of our build and equals the on-chain program.
 |---|---|
 | `web/src/` | The library the site runs: `vector.ts` (addresses, instructions, the digest Falcon signs), `falcon.ts`, `keyfile.ts`, `split.ts` (the one-time fee split), `collect.ts`, `client.ts` (registration and withdrawal in the browser), `challenge.ts` |
 | `web/reference/server.ts` | The server checks made before a launch may point at a vault. Reference only, not compiled here |
-| `web/test/` | 9 unit tests: the port produces the same bytes as the original SDK |
+| `web/scripts/vault.ts` | Status, Collect and withdrawal from the command line |
+| `web/test/` | 9 unit tests; 6 check that the port produces the same bytes as the original SDK |
 | `suite/` | 105 on-chain checks on a local validator with the pump.fun programs cloned from mainnet. See `suite/README.md` |
 | `suite/vendor/vector-sdk/` | Vector's TypeScript SDK (Blueshift, MIT), used by the suites |
 
