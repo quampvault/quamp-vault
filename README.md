@@ -45,7 +45,7 @@ vault's funds and cannot redirect the coin's fees.
 |---|---|
 | Program | `ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz` |
 | Program data | `BUBY1E9DXSqfWqiuRVDTUNRvJFDXWCMbonarShwtxpJT` |
-| Upgrade authority | `GXo9Fg5p3vvq9iCS3dvvndGuvitUzSwc9G1uQrAhVBiY` (one Ed25519 key) |
+| Upgrade authority | **none**, removed on 8 Dec 2026 in transaction `3jiskh3YNW4ryoHEevYA5rB9icbhaG74fqMYMbpJsDcuviKpbM175NmX3AkQFMnCfgqmUKYmF2iWja49snJraNgb` |
 | Source | Vector at commit `4b31a5dab4fe52555e84c19fc89f53c31f3a1c5a`, `declare_id!` changed |
 | Size, sha256 | 577,280 bytes, `fd7a5853b9ec58375c402a0d7132d87776e7326feeeb47ed05dd82744b4e215f` |
 
@@ -56,9 +56,16 @@ solana program dump -u mainnet-beta ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz
 sha256sum vector.so
 ```
 
-**The program can still be upgraded.** Whoever holds the upgrade authority
-key can replace the program and take every vault. This is the largest risk
-today and it is not post-quantum. See `SECURITY.md`.
+**The program can no longer be upgraded.** Its upgrade authority was
+removed on 8 Dec 2026, so nobody, us included, can replace or close it.
+Check it yourself:
+
+```bash
+solana program show -u mainnet-beta ALPEJa52C7MtB7tFkgJ8T8cUsiH6fWG2jT9ffT25DPzz
+```
+
+It prints `Authority: none`. The other side of this: a bug in this binary
+can never be fixed. See `SECURITY.md`.
 
 Used on mainnet since 7 Dec 2026: vaults registered, fees of two coins
 collected into one vault, full and partial withdrawals signed with Phantom

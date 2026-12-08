@@ -22,11 +22,11 @@ something that puts funds at risk.
 
 ## What it does not protect
 
-1. **The program can be upgraded by one Ed25519 key**
-   (`GXo9Fg5p3vvq9iCS3dvvndGuvitUzSwc9G1uQrAhVBiY`). Its holder can replace
-   the program and take every vault, or close the program and lock them.
-   This is the largest risk and it is not post-quantum. It stays this way
-   until the authority is revoked or moved behind a stronger control.
+1. **The program can never be fixed.** Its upgrade authority was removed
+   on 8 Dec 2026 (transaction `3jiskh3YNW4ryoHEevYA5rB9icbhaG74fqMYMbpJsDcuviKpbM175NmX3AkQFMnCfgqmUKYmF2iWja49snJraNgb`), so no key can replace or close it.
+   That removes the risk of one key taking every vault, and it also means a
+   bug found later stays in the program for good. If one appears, the only
+   remedy is to withdraw and stop using the vault.
 2. **Losing the key file locks the vault for good.** Nobody has a copy and
    nothing can restore it. Anyone who has the file can withdraw.
 3. **The fee split is written once.** A vault whose key is lost keeps
